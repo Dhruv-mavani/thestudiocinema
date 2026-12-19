@@ -64,8 +64,19 @@
       hero.style.setProperty("--mx", (e.clientX - r.left) + "px"); hero.style.setProperty("--my", (e.clientY - r.top) + "px");
     }, { passive: true });
   }
-  const heroVideo = $(".hero-media video");
-  if (reduced.matches) { heroVideo.removeAttribute("autoplay"); heroVideo.pause(); heroVideo.controls = true; }
+  const heroVideo = $(".hero-media video"), ambient = $(".ambient");
+  if (reduced.matches) { heroVideo.removeAttribute("autoplay"); heroVideo.pause(); heroVideo.controls = true; ambient.removeAttribute("autoplay"); ambient.pause(); }
+
+  /* The header is clear over the hero, then turns to glass; its colours follow the section behind it. */
+  const topbar = $(".top"), darks = $$(".dark");
+  function paintTop() {
+    const mid = topbar.offsetHeight / 2;
+    topbar.classList.toggle("solid", scrollY > 24);
+    topbar.classList.toggle("on-light", !darks.some(d => { const r = d.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; }));
+  }
+  let paintQueued = false;
+  addEventListener("scroll", () => { if (!paintQueued) { paintQueued = true; requestAnimationFrame(() => { paintQueued = false; paintTop(); }); } }, { passive: true });
+  addEventListener("resize", paintTop); paintTop();
 
   /* ---------- Step inside: a swipeable row; on a computer, scrolling slides it sideways ---------- */
   const exp = $("#experience"), stick = $(".stick", exp), reel = $("#reel"), cards = $$(".card", reel), bar = $("#reelBar"), light = $("#light"), walkHint = $("#walkHint");
@@ -97,7 +108,7 @@
   function drawRow() {
     queued = false;
     if (!pinned) return;
-    const p = clamp((68 - exp.getBoundingClientRect().top) / sectionScroll()), x = p * travel;
+    const p = clamp((topbar.offsetHeight - exp.getBoundingClientRect().top) / sectionScroll()), x = p * travel;
     reel.style.transform = `translate3d(${-x}px,0,0)`;
     cards.forEach(c => {
       const d = (c.offsetLeft + c.offsetWidth / 2 - x - innerWidth / 2) / innerWidth, a = Math.min(1, Math.abs(d)); // 0 in the middle of the screen
@@ -168,7 +179,7 @@
       target = cards[n - 1];
       if (pinned) { // bring that photo to the middle of the screen
         const x = clamp((target.offsetLeft + target.offsetWidth / 2 - innerWidth / 2) / travel) * travel;
-        scrollTo({ top: exp.offsetTop - 68 + (x / travel) * sectionScroll(), behavior: "instant" });
+        scrollTo({ top: exp.offsetTop - topbar.offsetHeight + (x / travel) * sectionScroll(), behavior: "instant" });
         target.classList.add("marked");
         const note = el("div", { className: "spot-note", role: "status" }, el("span", { textContent: "This is the photo you picked" }),
           el("button", { type: "button", textContent: "OK", onclick: () => { note.remove(); target.classList.remove("marked"); } }));
@@ -302,7 +313,11 @@
   function applyLang(i) {
     lang = i; store.set(i);
     document.documentElement.lang = ["en", "hi-Latn", "gu"][i];
-    $$("[data-i18n]").forEach(n => { n.textContent = t(n.dataset.i18n); });
+    $$("[data-i18n]").forEach(n => {
+      const text = t(n.dataset.i18n);
+      if (text.includes("*")) n.replaceChildren(...text.split("*").map((p, k) => (k % 2 ? el("em", { textContent: p }) : p))); // *word* is shown in gold italics
+      else n.textContent = text;
+    });
     $$("[data-i18n-ph]").forEach(n => { n.placeholder = t(n.dataset.i18nPh); });
     $$(".langs button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.lang === i));
     drawSign(); renderOccasions(); renderGallery(); renderPlans(); renderAddons(); renderLede(); renderDays(); renderParty(); showStep(state.step);

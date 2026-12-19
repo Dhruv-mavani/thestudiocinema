@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f1e8">
+  <meta name="theme-color" content="#0a0908">
   <title>The Studio Cinema · Private mini theatre in Vesu, Surat</title>
   <meta name="description" content="A private mini theatre in Vesu, Surat for movie dates, birthdays, anniversaries, proposals and get-togethers. Big screen, surprise entry and decor. Packages from ₹999.">
   <!-- Sample site: remove this line once the business approves it for search engines. -->
@@ -21,7 +21,7 @@
 </head>
 <body>
 <header class="top">
-  <a href="#sign" class="brand"><img src="images/logo-dark.webp" alt="The Studio Cinema" width="700" height="239"></a>
+  <a href="#sign" class="brand" aria-label="The Studio Cinema, home"><img class="logo-light" src="images/logo-transparent.webp" alt="The Studio Cinema" width="668" height="192"><img class="logo-dark" src="images/logo-dark.webp" alt="" width="668" height="192"></a>
   <nav class="menu" aria-label="Sections">
     <a href="#experience" data-i18n="nav_exp">Experience</a><a href="#plans" data-i18n="nav_plans">Packages</a><a href="#reviews" data-i18n="nav_rev">Reviews</a><a href="#visit" data-i18n="nav_visit">Visit</a>
   </nav>
@@ -38,7 +38,9 @@
 
 <main>
   <!-- 1 · Hero -->
-  <section id="sign" class="hero">
+  <section id="sign" class="hero dark">
+    <div class="hero-bg" aria-hidden="true"><video class="ambient" src="images/fog-entry.mp4" muted loop playsinline autoplay preload="auto" tabindex="-1"></video></div>
+    <div class="hero-in">
     <div class="hero-text">
       <p class="eyebrow" data-i18n="h1">Private mini theatre · Vesu, Surat</p>
       <h1 data-i18n="hero_t">Your own private cinema.</h1>
@@ -61,10 +63,12 @@
       <video src="images/fog-entry.mp4" poster="images/fog-entry.webp" width="464" height="832" muted loop playsinline autoplay preload="auto" aria-label="The room with fog and red balloons"></video>
       <a class="chip" data-link="reviews" href="https://g.co/kgs/PebFeG" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★</span> <span data-i18n="rating_chip">4.4 on Google</span></a>
     </div>
+    </div>
+    <ul class="hero-facts" aria-label="At a glance"><li data-i18n="k_hours">Open until 11 PM</li><li data-i18n="k_size">Private room for 2 to 8 guests</li><li data-i18n="k_rating">4.4 on Google (7 reviews, Dec 2026)</li></ul>
   </section>
 
   <!-- 2 · Step inside: a swipeable row of the room's corners -->
-  <section id="experience" class="band" aria-labelledby="walkTitle">
+  <section id="experience" class="band dark" aria-labelledby="walkTitle">
     <div class="stick">
     <div class="head">
       <div><h2 id="walkTitle" data-i18n="walk_t">Step inside.</h2><p class="hint" id="walkHint" data-i18n="walk_hint">Swipe to explore the room.</p></div>
@@ -103,7 +107,7 @@
     </ul>
   </section>
 
-  <section class="motion" aria-labelledby="motionTitle">
+  <section class="motion dark" aria-labelledby="motionTitle">
     <h2 id="motionTitle" data-i18n="motion_t">See it in motion.</h2>
     <p data-i18n="motion_p">Two short clips of the room.</p>
     <div class="reels">
@@ -261,8 +265,8 @@
   </section>
 </main>
 
-<footer>
-  <a class="foot-logo" href="https://wackostudios.in" target="_blank" rel="noopener"><img src="images/wacko-logo.svg" alt="Wacko Studios" width="1215" height="973" loading="lazy"></a>
+<footer class="dark">
+  <a class="foot-logo" href="https://wackostudios.in" target="_blank" rel="noopener"><img src="images/wacko-logo-light.svg" alt="Wacko Studios" width="1215" height="973" loading="lazy"></a>
   <p class="made"><a href="https://wackostudios.in" target="_blank" rel="noopener">Made with <span class="heart" role="img" aria-label="love">♥&#xFE0E;</span> by <b>Wacko Studios</b></a></p>
   <p data-i18n="foot">Sample website. Details come from the business's public Google and Instagram listings and its own price sheet. Please confirm before booking.</p>
 </footer>

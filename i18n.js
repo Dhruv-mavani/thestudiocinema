@@ -3,7 +3,7 @@ window.I18N = {
   book: ["Book", "Book karo", "બુક કરો"],
   call: ["Call", "Call karo", "કૉલ"],
   nav_exp: ["Experience", "Experience", "અનુભવ"], nav_plans: ["Packages", "Packages", "પેકેજ"], nav_rev: ["Reviews", "Reviews", "રિવ્યૂ"], nav_visit: ["Visit", "Visit", "મુલાકાત"],
-  hero_t: ["Your own private cinema.", "Aapka apna private cinema.", "તમારું પોતાનું પ્રાઇવેટ સિનેમા."],
+  hero_t: ["Your own private *cinema.*", "Aapka apna private *cinema.*", "તમારું પોતાનું પ્રાઇવેટ *સિનેમા.*"],
   hero_p: ["A big screen, soft lights and a setup made for your moment. Relax, eat, drink and chill.", "Big screen, soft lights aur aapke khaas pal ke liye setup. Relax karo, khao-piyo aur chill karo.", "મોટી સ્ક્રીન, નરમ લાઇટ અને તમારી ખાસ પળ માટે સજાવટ. આરામ કરો, ખાઓ-પીઓ અને ચિલ કરો."],
   see_plans: ["See packages", "Packages dekho", "પેકેજ જુઓ"],
   plan_night: ["Plan your night", "Apni night plan karo", "તમારી રાત પ્લાન કરો"],
@@ -19,7 +19,7 @@ window.I18N = {
   o_proposal: ["Proposal", "Proposal", "પ્રપોઝલ"], o_bride: ["Bride-to-be", "Bride-to-be", "બ્રાઇડ-ટુ-બી"], o_bachelor: ["Bachelor party", "Bachelor party", "બેચલર પાર્ટી"],
   o_kitty: ["Kitty party", "Kitty party", "કિટી પાર્ટી"], o_other: ["Something else", "Kuch aur", "બીજું કંઈ"],
 
-  why_t: ["Your own little theatre.", "Aapka apna chhota theatre.", "તમારું પોતાનું નાનું થિયેટર."],
+  why_t: ["Your own little *theatre.*", "Aapka apna chhota *theatre.*", "તમારું પોતાનું નાનું *થિયેટર.*"],
   why_p: ["Relax, eat, drink and chill. A private room, a big screen and a setup made for you.", "Relax karo, khao-piyo aur chill karo. Private room, big screen aur aapke liye setup.", "આરામ કરો, ખાઓ-પીઓ અને ચિલ કરો. પ્રાઇવેટ રૂમ, મોટી સ્ક્રીન અને તમારા માટે સજાવટ."],
   w1_t: ["Big screen", "Big screen", "મોટી સ્ક્રીન"], w1_p: ["Watch a film, a match or your own memories.", "Film, match ya apni yaadein dekho.", "ફિલ્મ, મેચ કે તમારી યાદો જુઓ."],
   w2_t: ["Your OTT apps", "Aapke OTT apps", "તમારી OTT એપ્સ"], w2_p: ["Access to OTT apps on the screen.", "Screen par OTT apps ka access.", "સ્ક્રીન પર OTT એપ્સનો એક્સેસ."],
@@ -28,7 +28,7 @@ window.I18N = {
   w5_t: ["Surprise entry", "Surprise entry", "સરપ્રાઇઝ એન્ટ્રી"], w5_p: ["Lights, balloons and a reveal for the big moment.", "Lights, balloons aur khaas pal ke liye reveal.", "ખાસ પળ માટે લાઇટ, બલૂન અને રિવીલ."],
   w6_t: ["Get-togethers", "Get-togethers", "ગેટ-ટુગેધર"], w6_p: ["Birthdays, kitty parties, bachelor and bride-to-be nights.", "Birthday, kitty party, bachelor aur bride-to-be nights.", "બર્થડે, કિટી પાર્ટી, બેચલર અને બ્રાઇડ-ટુ-બી નાઇટ."],
 
-  walk_t: ["Step inside.", "Andar aaiye.", "અંદર પધારો."],
+  walk_t: ["Step *inside.*", "Andar *aaiye.*", "અંદર *પધારો.*"],
   walk_hint_pc: ["Scroll to walk through the room.", "Room ghoomne ke liye scroll karo.", "રૂમમાં ફરવા માટે સ્ક્રોલ કરો."],
   walk_hint: ["Swipe to explore the room.", "Room dekhne ke liye swipe karo.", "રૂમ જોવા માટે સ્વાઇપ કરો."],
   s1_t: ["The whole room", "Poora room", "આખો રૂમ"], s1_p: ["Red balloons across the floor and the big screen straight ahead.", "Poore floor par red balloons aur saamne big screen.", "આખા ફ્લોર પર લાલ બલૂન અને સામે મોટી સ્ક્રીન."],
@@ -37,16 +37,16 @@ window.I18N = {
   s4_t: ["The sparkle wall", "Sparkle wall", "સ્પાર્કલ વોલ"], s4_p: ["A sequin backdrop with a glowing neon message for your photos.", "Sequin backdrop aur glowing neon message, photos ke liye.", "ફોટા માટે સિક્વિન બેકડ્રોપ અને ઝળહળતો નિયોન મેસેજ."],
   s5_t: ["Lights down, movie on.", "Lights band, movie shuru.", "લાઇટ બંધ, મૂવી ચાલુ."], s5_p: ["Crates, fairy lights and a light box message in front of the screen.", "Screen ke saamne crates, fairy lights aur light box message.", "સ્ક્રીન સામે ક્રેટ, ફેરી લાઇટ અને લાઇટ બોક્સ મેસેજ."],
 
-  motion_t: ["See it in motion.", "Chalte hue dekho.", "ચાલતું જુઓ."],
+  motion_t: ["See it in *motion.*", "Chalte hue *dekho.*", "ચાલતું *જુઓ.*"],
   motion_p: ["Two short clips of the room.", "Room ke do chhote clips.", "રૂમની બે નાની ક્લિપ."],
 
-  corners_t: ["More corners to explore.", "Aur bhi corners dekho.", "બીજા ખૂણા પણ જુઓ."],
+  corners_t: ["More corners to *explore.*", "Aur bhi corners *dekho.*", "બીજા ખૂણા પણ *જુઓ.*"],
   tour: ["See more on Instagram", "Aur Instagram par dekho", "વધુ ઇન્સ્ટાગ્રામ પર જુઓ"],
   g_room: ["The whole room", "Poora room", "આખો રૂમ"], g_sparkle: ["Sparkle wall", "Sparkle wall", "સ્પાર્કલ વોલ"], g_love: ["LOVE corner", "LOVE corner", "LOVE કોર્નર"],
   g_iloveyou: ["I love you table", "I love you table", "I love you ટેબલ"], g_crates: ["Crates and light box", "Crates aur light box", "ક્રેટ અને લાઇટ બોક્સ"],
   g_fog: ["Fog entry", "Fog entry", "ફોગ એન્ટ્રી"], g_candle: ["Candles at night", "Raat ko candles", "રાત્રે કેન્ડલ"],
 
-  plans_t: ["Pick your package.", "Apna package chuno.", "તમારું પેકેજ પસંદ કરો."],
+  plans_t: ["Pick your *package.*", "Apna package *chuno.*", "તમારું પેકેજ પસંદ *કરો.*"],
   plans_p: ["Food is billed as per order, on a chargeable basis.", "Food ka bill order ke hisaab se alag se hota hai.", "ફૂડનું બિલ ઓર્ડર મુજબ અલગથી."],
   meta1: ["1 hour · up to {n} guests", "1 ghanta · {n} guests tak", "1 કલાક · {n} મહેમાનો સુધી"],
   meta2: ["{h} hours · up to {n} guests", "{h} ghante · {n} guests tak", "{h} કલાક · {n} મહેમાનો સુધી"],
@@ -75,7 +75,7 @@ window.I18N = {
   r9: ["Champagne, smoking and alcohol are strictly not allowed.", "Champagne, smoking aur alcohol bilkul allowed nahi hain.", "શેમ્પેઇન, ધૂમ્રપાન અને દારૂ સખત પ્રતિબંધિત છે."],
   r10: ["The management is not liable for accidents, injuries or loss of belongings.", "Accident, injury ya saaman kho jaane ki zimmedari management ki nahi hai.", "અકસ્માત, ઈજા કે સામાન ખોવાઈ જવાની જવાબદારી મેનેજમેન્ટની નથી."],
 
-  rev_t: ["Guests on Google.", "Google par guests.", "Google પર મહેમાનો."],
+  rev_t: ["Guests on *Google.*", "Google par *guests.*", "Google પર *મહેમાનો.*"],
   rev_count: ["7 Google reviews (as of Dec 2026)", "7 Google reviews (Dec 2026 tak)", "7 Google રિવ્યૂ (ડિસે. 2026 સુધી)"],
   rev_source: ["Google review", "Google review", "Google રિવ્યૂ"],
   rev_read: ["Read on Google", "Google par padho", "Google પર વાંચો"],
@@ -83,7 +83,7 @@ window.I18N = {
   rev_write_p: ["Tell others how your night went.", "Doosron ko batao night kaisi rahi.", "તમારી રાત કેવી રહી તે બીજાને જણાવો."],
   rev_write: ["Review us on Google", "Google par review do", "Google પર રિવ્યૂ આપો"],
 
-  bk_t: ["Reserve your show.", "Apna show reserve karo.", "તમારો શો રિઝર્વ કરો."],
+  bk_t: ["Reserve your *show.*", "Apna show reserve *karo.*", "તમારો શો રિઝર્વ *કરો.*"],
   bk_lede: ["{occasion} for {name}. Three quick steps.", "{name} ke liye {occasion}. Bas teen step.", "{name} માટે {occasion}. ફક્ત ત્રણ સ્ટેપ."],
   bk_lede_none: ["{occasion}, three quick steps.", "{occasion}, bas teen step.", "{occasion}, ફક્ત ત્રણ સ્ટેપ."],
   step1: ["Date", "Date", "તારીખ"], step2: ["Party", "Party", "પાર્ટી"], step3: ["Send", "Bhejo", "મોકલો"],
