@@ -208,11 +208,18 @@
     clips.forEach(v => watch.observe(v));
   }
 
-  /* ---------- Streaming apps: repeat each row once so the slow scroll loops without a gap ---------- */
-  $$(".ott-row").forEach(r => {
-    const set = $(".ott-set", r), halves = Math.max(1, Math.ceil(Math.max(innerWidth, screen.width) / (set.offsetWidth || 1)));
-    for (let k = 1; k < halves * 2; k++) { const copy = set.cloneNode(true); copy.setAttribute("aria-hidden", "true"); r.append(copy); } // two equal halves, each wider than the screen
+  /* ---------- Streaming apps: scroll with a wheel or finger, or drag with the mouse ---------- */
+  const ottRow = $("#ottRow");
+  let dragFrom = null, dragStart = 0, moved = false;
+  ottRow.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse" || e.button !== 0) return; dragFrom = e.clientX; dragStart = ottRow.scrollLeft; moved = false; });
+  addEventListener("pointermove", e => {
+    if (dragFrom === null) return;
+    const dx = e.clientX - dragFrom;
+    if (!moved && Math.abs(dx) > 4) { moved = true; ottRow.classList.add("drag"); }
+    if (moved) ottRow.scrollLeft = dragStart - dx;
   });
+  addEventListener("pointerup", () => { dragFrom = null; ottRow.classList.remove("drag"); });
+  addEventListener("pointercancel", () => { dragFrom = null; ottRow.classList.remove("drag"); });
 
   /* ---------- Plans and add-ons ---------- */
   function setPack(id) { state.pack = id; state.guests = Math.min(state.guests, pack().guests); renderPlans(); renderParty(); }
