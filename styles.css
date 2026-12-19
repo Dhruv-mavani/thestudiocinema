@@ -310,7 +310,7 @@ dialog::backdrop { background: #030303f2; }
 dialog img { max-height: 80vh; margin: 0 auto; border-radius: 16px; }
 dialog button { display: block; margin-left: auto; border: 0; background: none; color: var(--on-dark); font-size: 2.2rem; cursor: pointer; }
 
-/* Opening curtain (about 3 seconds, once per visit). Pure CSS, so it ends by itself even if a script fails.
+/* Opening curtain (about 3 seconds, on every page load). Pure CSS, so it ends by itself even if a script fails.
    Each side is a row of velvet pleats. On opening, the pleats nearest the middle are pulled first and everything bunches up at the edge. */
 .intro { display: none; }
 .intro-on .intro { --n: 9; --w: calc(50.2vw / 9); position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; overflow: hidden; animation: introGone 0s linear 3.5s forwards; }
