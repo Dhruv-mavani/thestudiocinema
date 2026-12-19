@@ -208,8 +208,8 @@
     clips.forEach(v => watch.observe(v));
   }
 
-  /* ---------- Streaming apps: scroll with a wheel or finger, or drag with the mouse ---------- */
-  const ottRow = $("#ottRow");
+  /* ---------- Streaming apps: an endless row that drifts left to right; scroll or drag it any time ---------- */
+  const ottRow = $("#ottRow"), ottSet = $(".ott-set", ottRow);
   let dragFrom = null, dragStart = 0, moved = false;
   ottRow.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse" || e.button !== 0) return; dragFrom = e.clientX; dragStart = ottRow.scrollLeft; moved = false; });
   addEventListener("pointermove", e => {
@@ -218,8 +218,49 @@
     if (!moved && Math.abs(dx) > 4) { moved = true; ottRow.classList.add("drag"); }
     if (moved) ottRow.scrollLeft = dragStart - dx;
   });
-  addEventListener("pointerup", () => { dragFrom = null; ottRow.classList.remove("drag"); });
-  addEventListener("pointercancel", () => { dragFrom = null; ottRow.classList.remove("drag"); });
+  const endDrag = () => { dragFrom = null; ottRow.classList.remove("drag"); };
+  addEventListener("pointerup", endDrag); addEventListener("pointercancel", endDrag);
+
+  if (!reduced.matches) {
+    // One copy of the row is P wide. Extra copies follow it, and the view is kept inside one copy's width so it never reaches an end.
+    let P = 0, pos = 0, last = 0, hold = false, visible = true, holdTimer = 0, prevT = 0;
+    const wrap = v => (v < P * 0.5 ? v + P : v > P * 1.5 ? v - P : v);
+    function build() {
+      $$(".ott-set[aria-hidden]", ottRow).forEach(n => n.remove());
+      P = ottSet.offsetWidth;
+      if (!P) return;
+      ottRow.classList.add("loop");
+      P = ottSet.offsetWidth;
+      for (let k = 1, n = Math.ceil(ottRow.clientWidth / P) + 2; k < n; k++) { const copy = ottSet.cloneNode(true); copy.setAttribute("aria-hidden", "true"); ottRow.append(copy); }
+      pos = last = ottRow.scrollLeft = P;
+    }
+    ottRow.addEventListener("scroll", () => {
+      if (!P) return;
+      const now = ottRow.scrollLeft, w = wrap(now);
+      if (w !== now) { ottRow.scrollLeft = w; pos = last = w; dragStart += w - now; }
+    }, { passive: true });
+    const pause = () => { clearTimeout(holdTimer); hold = true; };
+    const resume = (delay = 0) => { clearTimeout(holdTimer); holdTimer = setTimeout(() => { hold = false; }, delay); };
+    ottRow.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") pause(); });
+    ottRow.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") resume(); });
+    ottRow.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") pause(); });
+    addEventListener("pointerup", e => { if (e.pointerType !== "mouse") resume(1800); });
+    addEventListener("pointercancel", e => { if (e.pointerType !== "mouse") resume(1800); });
+    ottRow.addEventListener("focusin", pause); ottRow.addEventListener("focusout", () => resume());
+    if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(ottRow);
+    function tick(t) {
+      const dt = Math.min(64, t - prevT) / 1000; prevT = t;
+      if (P && visible && !hold && !document.hidden && dragFrom === null) {
+        if (Math.abs(ottRow.scrollLeft - last) > 1.5) pos = ottRow.scrollLeft; // the visitor moved it
+        pos = wrap(pos - 36 * dt); // the row moves to the right
+        ottRow.scrollLeft = pos; last = pos;
+      }
+      requestAnimationFrame(tick);
+    }
+    if ("ResizeObserver" in window) new ResizeObserver(build).observe(ottSet); else build();
+    addEventListener("resize", build);
+    requestAnimationFrame(tick);
+  }
 
   /* ---------- Plans and add-ons ---------- */
   function setPack(id) { state.pack = id; state.guests = Math.min(state.guests, pack().guests); renderPlans(); renderParty(); }
