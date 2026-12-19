@@ -152,6 +152,10 @@ html[lang="gu"] .why-grid b { font-family: var(--text); font-weight: 700; font-s
 .ott-row { display: flex; width: max-content; max-width: none; }
 .ott-set { display: flex; flex: none; gap: 14px; margin: 0; padding: 0 7px; list-style: none; }
 .ott-set li { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; padding: 12px 28px; border: 1px solid var(--line); border-radius: 99px; background: var(--panel); font: 500 clamp(1.25rem, 2.2vw, 1.6rem)/1.1 var(--serif); color: var(--ink); }
+.ott-set li img { flex: none; width: 26px; height: 26px; object-fit: contain; }
+.ott-set li.wm { padding-block: 10px; }
+.ott-set li.wm img { width: auto; height: 30px; }
+.ott-set li.wm img[src*="primevideo"] { height: 24px; }
 html:not(.js) .ott-row { width: auto; justify-content: center; }
 html:not(.js) .ott-set { flex-wrap: wrap; justify-content: center; }
 .js .ott-row { animation: ott 60s linear infinite; }
