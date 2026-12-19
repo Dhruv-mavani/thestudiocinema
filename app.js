@@ -35,8 +35,8 @@
   if (intro) {
     const finish = () => { page.classList.remove("intro-on"); intro.remove(); };
     if (page.classList.contains("intro-on")) {
-      $(".intro-skip", intro).onclick = () => { intro.classList.add("leave"); setTimeout(finish, 700); };
-      setTimeout(finish, 3500);
+      $(".intro-skip", intro).onclick = () => { intro.classList.add("leave"); setTimeout(finish, 1300); };
+      setTimeout(finish, 3700);
     } else finish();
   }
 
