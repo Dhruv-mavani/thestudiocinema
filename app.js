@@ -208,6 +208,12 @@
     clips.forEach(v => watch.observe(v));
   }
 
+  /* ---------- Streaming apps: repeat each row once so the slow scroll loops without a gap ---------- */
+  $$(".ott-row").forEach(r => {
+    const set = $(".ott-set", r), halves = Math.max(1, Math.ceil(Math.max(innerWidth, screen.width) / (set.offsetWidth || 1)));
+    for (let k = 1; k < halves * 2; k++) { const copy = set.cloneNode(true); copy.setAttribute("aria-hidden", "true"); r.append(copy); } // two equal halves, each wider than the screen
+  });
+
   /* ---------- Plans and add-ons ---------- */
   function setPack(id) { state.pack = id; state.guests = Math.min(state.guests, pack().guests); renderPlans(); renderParty(); }
   const goBooking = () => $("#booking").scrollIntoView();

@@ -145,6 +145,21 @@ html[lang="gu"] .why-grid b { font-family: var(--text); font-weight: 700; font-s
 .motion { max-width: none; padding: 110px var(--pad) 110px; margin: 0; }
 .reels video { width: min(300px, 44vw); height: auto; aspect-ratio: 464 / 832; border-radius: 22px; background: #000; box-shadow: 0 0 0 1px #c9a96b55, 0 30px 80px #000; }
 
+/* streaming apps: two slow rows of names */
+.ott { max-width: none; margin: 110px 0 0; padding: 90px 0 80px; text-align: center; background: #efe7d8; border-block: 1px solid var(--line); overflow: hidden; }
+.ott > h2, .ott > .lede, .ott > .hint { padding-inline: var(--pad); }
+.ott-rows { display: grid; gap: 14px; margin: 44px 0 20px; }
+.ott-row { display: flex; width: max-content; max-width: none; }
+.ott-set { display: flex; flex: none; gap: 14px; margin: 0; padding: 0 7px; list-style: none; }
+.ott-set li { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; padding: 12px 28px; border: 1px solid var(--line); border-radius: 99px; background: var(--panel); font: 500 clamp(1.25rem, 2.2vw, 1.6rem)/1.1 var(--serif); color: var(--ink); }
+html:not(.js) .ott-row { width: auto; justify-content: center; }
+html:not(.js) .ott-set { flex-wrap: wrap; justify-content: center; }
+.js .ott-row { animation: ott 60s linear infinite; }
+.js .ott-row.rev { animation-direction: reverse; animation-duration: 70s; }
+.ott-rows:hover .ott-row { animation-play-state: paused; }
+@keyframes ott { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ott-row { width: auto; justify-content: center; } .ott-set { flex-wrap: wrap; justify-content: center; } .ott-set[aria-hidden] { display: none; } }
+
 /* plans */
 .plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 40px; text-align: left; }
 .plan { display: flex; flex-direction: column; padding: 34px; border-radius: 26px; border: 1px solid var(--line); background: var(--panel); transition: border-color .4s, background-color .4s, transform .5s var(--ease); }
