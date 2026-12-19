@@ -40,6 +40,7 @@ window.I18N = {
   ott_t: ["All your favourite apps, *one big screen.*", "Aapke favourite apps, *ek hi big screen.*", "તમારી મનપસંદ એપ્સ, *એક જ મોટી સ્ક્રીન.*"],
   ott_p: ["Watch on the big screen with the streaming subscriptions we provide.", "Hamare diye gaye streaming subscriptions ke saath big screen par dekho.", "અમે આપીએ છીએ તે સ્ટ્રીમિંગ સબસ્ક્રિપ્શન સાથે મોટી સ્ક્રીન પર જુઓ."],
   ott_note: ["App and subscription availability can change. Please confirm when you book.", "Apps aur subscription kabhi bhi badal sakte hain. Booking ke time confirm kar lena.", "એપ્સ અને સબસ્ક્રિપ્શન બદલાઈ શકે છે. બુકિંગ વખતે કન્ફર્મ કરજો."],
+  skip: ["Skip", "Skip", "છોડો"],
   motion_t: ["See it in *motion.*", "Chalte hue *dekho.*", "ચાલતું *જુઓ.*"],
   motion_p: ["Two short clips of the room.", "Room ke do chhote clips.", "રૂમની બે નાની ક્લિપ."],
 

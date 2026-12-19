@@ -17,9 +17,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;700;800&family=Noto+Sans+Gujarati:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.ready)document.documentElement.classList.remove("js")},4000)</script>
+  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.ready)document.documentElement.classList.remove("js")},4000);
+/* The opening curtain plays once per visit, and not for links that jump to a spot (#hash or ?spot=) */
+try{if(!sessionStorage.getItem("intro")&&!location.hash&&!location.search&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-on");sessionStorage.setItem("intro","1")}}catch(e){}</script>
+  <link rel="preload" as="image" href="images/logo-transparent.webp">
 </head>
 <body>
+<div id="intro" class="intro" aria-hidden="true">
+  <div class="cur cur-l"></div><div class="cur cur-r"></div>
+  <div class="intro-glow"></div>
+  <div class="intro-center">
+    <i class="rule rule-top"></i>
+    <div class="intro-logo"><img src="images/logo-transparent.webp" alt="" width="668" height="192"></div>
+    <i class="rule rule-load"></i>
+  </div>
+  <button type="button" class="intro-skip" data-i18n="skip" tabindex="-1">Skip</button>
+</div>
 <header class="top">
   <a href="#sign" class="brand" aria-label="The Studio Cinema, home"><img class="logo-light" src="images/logo-transparent.webp" alt="The Studio Cinema" width="668" height="192"><img class="logo-dark" src="images/logo-dark.webp" alt="" width="668" height="192"></a>
   <nav class="menu" aria-label="Sections">

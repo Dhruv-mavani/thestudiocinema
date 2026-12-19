@@ -30,6 +30,16 @@
   };
   $$("[data-link]").forEach(a => { a.href = links[a.dataset.link]; });
 
+  /* ---------- Opening curtain: remove it when it has finished, or when the visitor taps Skip ---------- */
+  const intro = $("#intro"), page = document.documentElement;
+  if (intro) {
+    const finish = () => { page.classList.remove("intro-on"); intro.remove(); };
+    if (page.classList.contains("intro-on")) {
+      $(".intro-skip", intro).onclick = () => { intro.classList.add("leave"); setTimeout(finish, 700); };
+      setTimeout(finish, 3500);
+    } else finish();
+  }
+
   /* ---------- Hero: the name and occasion preview ---------- */
   const signA = $("#signA"), signB = $("#signB");
   function drawSign() { signA.textContent = occasion().sign; signB.textContent = state.name.trim() || t("default_name"); }
