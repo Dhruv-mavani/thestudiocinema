@@ -1,0 +1,7 @@
+.vercel
+.DS_Store
+.env*
+*.tar
+node_modules
+thestudiocinema/
+.env*.local

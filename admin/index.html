@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Change photos · The Studio Cinema</title>
+  <link rel="icon" href="/images/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<header class="top">
+  <img src="/images/logo-dark.webp" alt="The Studio Cinema" width="700" height="239">
+  <span>Change photos</span>
+  <button type="button" id="signout" class="plain" hidden>Sign out</button>
+</header>
+
+<main>
+  <p id="loading">Loading…</p>
+  <noscript><p>Please turn on JavaScript to use this page.</p></noscript>
+
+  <form id="login" hidden>
+    <label for="password">Password</label>
+    <input type="password" id="password" autocomplete="current-password" required>
+    <label class="show"><input type="checkbox" id="show"> Show password</label>
+    <button type="submit">Sign in</button>
+    <p class="error" id="loginError" role="alert"></p>
+  </form>
+
+  <!-- A small copy of the website, in the same order, so each photo is where the owner remembers it. -->
+  <div id="panel" hidden>
+    <p class="guide">This is your website. <b>Tap any photo to change it.</b></p>
+
+    <section class="hero-stub" aria-label="Top of your website">
+      <p class="eyebrow">Private mini theatre · Vesu, Surat</p>
+      <p class="big">Your own private cinema.</p>
+      <span class="fake">Book your show</span>
+      <p class="none">Top of the website · no photos here</p>
+    </section>
+
+    <section aria-labelledby="stepTitle">
+      <h2 id="stepTitle">Step inside.</h2>
+      <p class="swipe">Swipe sideways ⟷</p>
+      <ol id="tour" class="strip"></ol>
+    </section>
+
+    <p class="ribbon" aria-hidden="true">Designed &amp; built by Wacko Studios</p>
+
+    <section aria-labelledby="cornersTitle">
+      <h2 id="cornersTitle">More corners to explore.</h2>
+      <p class="swipe">Swipe sideways ⟷</p>
+      <div class="strip" id="gallery"></div>
+      <button type="button" id="restore" class="plain">Bring back the original row</button>
+    </section>
+
+    <section class="rest" aria-label="Rest of your website">
+      <h2>Pick your package.</h2>
+      <div class="prices"><span>₹999</span><span>₹1,499</span></div>
+      <h2>Guests on Google.</h2>
+      <p class="stars">★★★★★</p>
+      <h2>Reserve your show.</h2>
+      <p class="none">Bottom of the website · no photos here</p>
+    </section>
+
+    <p class="open"><a href="/" target="_blank" rel="noopener">Open the real website ↗</a></p>
+  </div>
+</main>
+
+<!-- Opens when a photo is tapped -->
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheet-head"><h3 id="sheetTitle"></h3><button type="button" class="plain" id="close">Close</button></div>
+  <img id="sheetPhoto" alt="">
+  <div id="sheetBody"></div>
+</dialog>
+
+<div id="status" role="status" aria-live="polite"></div>
+
+<script src="/data.js"></script>
+<script src="/i18n.js"></script>
+<script src="/admin/admin.js"></script>
+</body>
+</html>
